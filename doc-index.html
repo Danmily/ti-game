@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陈屿_证件扫描 — 已解压</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .broken { opacity:.45; cursor:not-allowed; }
+  .broken .fs { color:#c0492f; }
+</style>
+</head>
+<body class="sk-pan">
+<div class="top"><div class="in"><div class="logo"></div><b>网盘</b>
+  <span style="margin-left:auto;font-size:12px;color:#9aa7b5">陈屿_证件扫描 / 已解压</span></div></div>
+
+<div class="filelist">
+  <div style="background:#fff;border-radius:6px;padding:20px 24px;margin-bottom:18px;
+              font-size:13px;line-height:2.1;color:#6b7684;border-left:3px solid #cfdae6">
+    她把这些东西扫描下来，压好，设了密码，放进十二年前一个同学存的网盘里。<br>
+    她知道会有人来。
+  </div>
+
+  <div id="rows"></div>
+
+  <p style="margin-top:10px;font-size:12.5px">
+    <a href="pan-files.html" style="color:#8a97a6;text-decoration:none">← 回网盘</a>
+  </p>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('zip','zip.html');
+
+var F = [
+  {n:'01_准考证.jpg',        s:'2007年普通高考',            z:'2.1 MB', h:'doc-zkz.html'},
+  {n:'02_成绩条.jpg',        s:'扫描件 · 有存档章',          z:'1.8 MB', h:'doc-score.html'},
+  {n:'03_放弃入学资格申请书.jpg', s:'山东师范大学招生办 存档', z:'2.6 MB', h:'doc-giveup.html'},
+  {n:'04_记账本_2007年7月.jpg', s:'翻拍 · 王秀兰笔迹',        z:'3.0 MB', h:'doc-ledger.html'},
+  {n:'05_收养登记_1999.jpg',  s:'沭河县民政局',              z:'1.4 MB', h:'doc-adopt.html'},
+  {n:'06_笔迹.psd',          s:'两个签名 · 分层文件',        z:'1.2 MB', h:'compare.html',
+     need:['doc.giveup','doc.ledger'], lock:'缺少图层来源'},
+  {n:'07_录取通知书信封.jpg', s:'文件损坏',                  z:'0 KB',  broken:true}
+];
+
+var box = document.getElementById('rows');
+F.forEach(function(f,i){
+  var ok = !f.broken && (!f.need || f.need.every(function(k){ return CY.has(k); }));
+  var el = document.createElement(ok ? 'a' : 'div');
+  el.className = 'frow fadein' + (ok ? '' : ' broken');
+  el.style.animationDelay = (i*55)+'ms';
+  if (ok) el.href = f.h;
+  el.innerHTML = '<div class="fi"></div><div class="fn">'+f.n+'<small>'+f.s+'</small></div>' +
+                 '<div class="fs">'+(ok ? f.z : (f.broken ? '无法打开' : f.lock))+'</div>';
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>

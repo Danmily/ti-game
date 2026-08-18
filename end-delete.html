@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你把它删掉了</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .mid { max-width:560px;text-align:left; }
+  #tw { font-size:16px;line-height:2.8;color:#c2bbae;white-space:pre-wrap;min-height:16em; }
+  .again { display:inline-block;margin-top:36px;font-size:13px;color:#8b857a;text-decoration:none;
+           border-bottom:1px solid rgba(139,133,122,.4);padding-bottom:3px;font-family:var(--hei);
+           opacity:0;transition:opacity 1.6s; }
+  .again.on { opacity:1; }
+</style>
+</head>
+<body class="sk-end">
+<div class="mid">
+  <div id="tw"></div>
+  <a class="again" id="ag" href="index.html">回到那个帖子</a>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('ending.delete','ending.html');
+
+CY.type('#tw',
+'你把它删掉了。\n\n' +
+'三分钟以后，那个分享页面显示：文件不存在。\n\n' +
+'QQ 空间在 2019 年就关了，备份没有第二份。\n' +
+'压缩包的密码只有你知道，而你已经不需要它了。\n\n' +
+'这件事像没有发生过一样。\n\n' +
+'——\n\n' +
+'2021 年 8 月 14 号，有个人在这些东西前面坐了三个半小时，\n' +
+'最后四十七分钟一动没动，然后试着按下删除。\n' +
+'她按不动。\n\n' +
+'你替她按下去了。\n\n' +
+'这也是一种结局。而且是最常见的那一种。',
+46,
+function(){
+  document.getElementById('ag').classList.add('on');
+  CY.note('ending-delete','结局：你把它删掉了',
+    '你替王秀兰做成了她2021年8月14日没做成的那件事。那个帖子的浏览量，从12变成了13。');
+});
+</script>
+</body></html>

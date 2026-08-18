@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你把它发出去了</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .sk-end { align-items:flex-start; }
+  .mid { max-width:640px;padding:40px 0 100px; }
+  .day { display:flex;gap:20px;padding:16px 0;border-bottom:1px solid rgba(220,210,190,.1);
+         opacity:0;transform:translateY(6px);transition:opacity .9s,transform .9s; }
+  .day.on { opacity:1;transform:none; }
+  .day .n { flex:none;width:76px;font-family:var(--mono);font-size:12px;color:#78736a;padding-top:5px; }
+  .day .x { flex:1;min-width:0;font-size:14.5px;line-height:2.2;color:#b3ada1; }
+  .day .x b { color:#ded6c6;font-weight:400; }
+  .tail { margin-top:52px;opacity:0;transition:opacity 1.8s; }
+  .tail.on { opacity:1; }
+  .tail p { line-height:2.6;font-size:15.5px;color:#b9b2a5;margin:0 0 20px; }
+  .tail .hard { color:#e6dccb;font-size:17px;letter-spacing:1px; }
+  .again { display:inline-block;margin-top:40px;font-size:13px;color:#8b857a;text-decoration:none;
+           border-bottom:1px solid rgba(139,133,122,.4);padding-bottom:3px;font-family:var(--hei); }
+</style>
+</head>
+<body class="sk-end">
+<div class="mid">
+  <h1>你 把 它 发 出 去 了</h1>
+  <div id="days"></div>
+  <div class="tail" id="tail">
+    <p class="hard">陈屿的学籍没有恢复。</p>
+    <p>她 2007 年考的那 657 分，到今天也没有还给任何人。<br>
+       她也没有回来。</p>
+    <p style="margin-top:40px">
+      你把七个人的人生翻了一遍。<br>
+      其中六个人是可怜人。第七个是个十九岁就被她爹安排好了一切的姑娘。
+    </p>
+    <p>没有一个人是从头到尾坏的。<br>
+       每一个人都只是在自己那一格里，做了那个位置上最省事的选择。</p>
+    <p style="margin-top:40px" class="hard">你做对了吗。</p>
+    <p>这道题没有答案。<br>
+       她把它留给你，不是因为你比她聪明。<br>
+       是因为她实在没有人可以交了。</p>
+    <a class="again" href="index.html">回到那个帖子</a>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('ending.publish','ending.html');
+
+var DAYS = [
+  ['第 3 天',  '话题上了热搜。<b>#山东女子被顶替上大学十二年后失踪#</b>'],
+  ['第 5 天',  '省教育厅成立调查组，进驻沭河县。'],
+  ['第 9 天',  '李婕的学历被撤销。她在县城一所小学教了十一年语文。<br>她被停职。家长群里开始转她的照片。'],
+  ['第 12 天', '王秀兰被带走，涉嫌伪造国家机关公文、诈骗。<br>她七十一岁，高血压，走的时候在找她的降压药。'],
+  ['第 14 天', '陈默的婚事黄了，女方家里退了亲。<br>那天夜里，他给一个已经停机三年的号码发了条短信。'],
+  ['第 21 天', '你的帖子下面有八千条评论。<br>六千条在骂王秀兰，一千二在骂李婕，<br>八百条在问「有没有陈屿更清楚的照片」。'],
+  ['第 33 天', '热搜掉了。'],
+  ['第 58 天', '调查结论：2007 年学籍档案已超保管期限销毁，<br>认定现有材料不足，<b>不予追认学历</b>。'],
+  ['第 90 天', '沭河县汽车站的监控录像，保存周期是三十天。<br>2019 年那一段，早就覆盖掉了。']
+];
+
+var box = document.getElementById('days');
+DAYS.forEach(function(d,i){
+  var el = document.createElement('div');
+  el.className='day';
+  el.innerHTML = '<span class="n">'+d[0]+'</span><span class="x">'+d[1]+'</span>';
+  box.appendChild(el);
+  setTimeout(function(){ el.classList.add('on'); }, 700 + i*1100);
+});
+setTimeout(function(){ document.getElementById('tail').classList.add('on'); }, 700 + DAYS.length*1100 + 900);
+
+CY.note('ending-publish','结局：你把它发出去了',
+  '热搜三十三天，调查五十八天，结论是材料不足、不予追认学历。母亲被带走，弟弟的婚事黄了，顶替者被停职。陈屿的657分没有还给任何人，她也没有回来。');
+</script>
+</body></html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照片 — 手机备份</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .ph { max-width:700px;margin:0 auto; }
+  .ph .cap { font-size:12.5px;color:#7d8590;line-height:2;margin-bottom:16px;font-family:var(--mono); }
+  .stage { position:relative; width:100%; aspect-ratio:600/420; overflow:hidden;
+           border:1px solid #3a4048; background:#000; cursor:crosshair;
+           box-shadow:0 14px 44px rgba(0,0,0,.5); }
+  .stage svg { position:absolute;inset:0;width:100%;height:100%;
+               filter: sepia(.5) contrast(.9) brightness(.88) blur(1.5px); }
+  .stage::after { content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(20,14,6,.5) 100%); }
+  .lens { position:absolute;width:190px;height:190px;border-radius:50%;overflow:hidden;
+          border:2px solid rgba(230,220,200,.55); box-shadow:0 0 0 1px rgba(0,0,0,.5),
+          0 10px 30px rgba(0,0,0,.6), inset 0 0 30px rgba(0,0,0,.35);
+          pointer-events:none; display:none; }
+  .lens.on { display:block; }
+  .lens .zoomwrap { position:absolute; width:100%; height:100%; }
+  .lens svg { filter: sepia(.32) contrast(1.14) brightness(1.05); }
+  .found { position:absolute;left:0;right:0;bottom:0;padding:12px 16px;font-size:12.5px;
+           background:linear-gradient(transparent,rgba(0,0,0,.86));color:#e6d9b8;
+           opacity:0;transition:opacity .4s;pointer-events:none; }
+  .found.on { opacity:1; }
+  .hintbar { margin-top:14px;font-size:12.5px;color:#6e7883;line-height:2; }
+  .after { margin-top:24px;padding:22px 24px;background:#2a2f37;border-left:3px solid #4a5563;
+           font-size:13.5px;line-height:2.3;color:#a8b2bd;display:none; }
+  .after.show { display:block; animation: fadein .9s both; }
+  .back { margin-top:20px;padding:18px 22px;background:#242830;border:1px dashed #3d4450;
+          font-family:'Kaiti SC',serif;font-size:17px;color:#c3ccd6;letter-spacing:1px; }
+  .thumbs { display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:26px; }
+  .thumbs div { aspect-ratio:4/3;background:#2b3038;border:1px solid #363c45;
+                display:flex;align-items:center;justify-content:center;color:#565e68;font-size:11px; }
+</style>
+</head>
+<body class="sk-phone">
+<div class="head"><div class="in"><b>手机数据备份工具 v3.2</b>
+  <span class="dev">照片 · 261 张</span></div></div>
+
+<div class="wrap">
+  <div class="tabs">
+    <a href="phone-sms.html">短信</a><a href="phone-rec.html">录音</a>
+    <a href="phone-photo.html" class="on">照片</a><a href="phone-bank.html">银行通知</a>
+  </div>
+
+  <div class="ph">
+    <div class="cap">IMG_0007.jpg　·　翻拍自纸质照片　·　1994-06-12　·　「默 满月」</div>
+
+    <div class="stage" id="stage">
+      <div id="base"></div>
+      <div class="lens" id="lens"><div class="zoomwrap" id="zoom"></div></div>
+      <div class="found" id="found">镜子里还有一个人。</div>
+    </div>
+
+    <div class="hintbar">
+      移动鼠标可以放大局部。<span style="color:#8b949f">这张照片上有七个人，
+      可她妈在背面只写了一个名字。</span>
+      <span id="tapmore" style="display:none">（触屏：点一下照片上的位置放大）</span>
+    </div>
+
+    <div class="after" id="after">
+      1994 年 6 月 12 日，弟弟满月，摆了四桌。<br>
+      照片上七个大人围着八仙桌，我妈抱着我弟坐正中间。<br><br>
+      <b style="color:#e4dcc4">陈屿不在这张照片里。</b><br>
+      她五岁，站在堂屋门外，被墙上那面镜子照进来了一点点。<br><br>
+      翻拍这张照片的人是她自己。2019 年 3 月，她把它扫进了备份。
+      <div class="back">照片背面（王秀兰的字）：<br>　　“默　满月　94.6.12”</div>
+    </div>
+
+    <div class="thumbs">
+      <div>IMG_0008 · 损坏</div><div>IMG_0011 · 损坏</div><div>IMG_0019 · 损坏</div>
+      <div>另 258 张<br>未生成缩略图</div>
+    </div>
+
+    <p style="margin-top:24px;font-size:12.5px">
+      <a href="phone-sms.html" style="color:#7d8590;text-decoration:none">← 会话列表</a></p>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('phone','phone.html');
+
+/* ── 1994 年堂屋，八仙桌，满月宴。SVG 剪影。 ── */
+function scene(showGirl){
+  var g = '';
+  // ── 墙与地 ──
+  g += '<rect width="600" height="420" fill="#b0a48c"/>';
+  g += '<rect y="332" width="600" height="88" fill="#8a7f6b"/>';
+  g += '<rect y="326" width="600" height="8" fill="#6f6656"/>';
+
+  // ── 右边的门，门外是院子里的白光 ──
+  g += '<rect x="462" y="58" width="118" height="274" fill="#655c4c"/>';
+  g += '<rect x="474" y="70" width="94" height="262" fill="#e0d8c0"/>';
+  g += '<rect x="474" y="70" width="94" height="262" fill="none" stroke="#544c3e" stroke-width="5"/>';
+
+  // ── 墙上的挂历 ──
+  g += '<rect x="248" y="44" width="62" height="82" fill="#c9bfa6"/>';
+  g += '<rect x="248" y="44" width="62" height="18" fill="#9c4a3e"/>';
+  for (var q=0;q<4;q++)
+    g += '<rect x="254" y="'+(70+q*13)+'" width="50" height="4" fill="#a79d86"/>';
+
+  // ── 墙上的镜子 ──
+  g += '<rect x="50" y="36" width="146" height="114" fill="#6b6152"/>';       // 木框
+  g += '<rect x="58" y="44" width="130" height="98" fill="#544c3f"/>';        // 内框阴影
+  g += '<rect x="62" y="48" width="122" height="90" fill="#bdb49c"/>';        // 镜面
+  //    镜中：对面墙 + 堂屋门洞（门外亮）
+  g += '<rect x="62" y="48" width="122" height="90" fill="#b2a992"/>';
+  g += '<rect x="118" y="54" width="44" height="84" fill="#8f8672"/>';        // 门框
+  g += '<rect x="124" y="58" width="32" height="80" fill="#ded5bb"/>';        // 门外的光
+  if (showGirl) {
+    //  门口站着一个五岁的小孩，只有半个身子在光里
+    g += '<g fill="#4e4638">' +
+         '<circle cx="140" cy="82" r="7"/>' +                                  // 头
+         '<path d="M133 138 L133 96 q7 -6 14 0 L147 138 z"/>' +                // 身子
+         '<rect x="131" y="99" width="4" height="19" rx="2"/>' +               // 垂着的手
+         '<rect x="145" y="99" width="4" height="19" rx="2"/>' +
+         '</g>';
+    g += '<ellipse cx="140" cy="139" rx="11" ry="2.6" fill="#8f8672" opacity=".7"/>';
+  }
+  //    镜面反光
+  g += '<path d="M62 138 L128 48 L150 48 L84 138 z" fill="#ffffff" opacity=".12"/>';
+
+  // ── 八仙桌与桌布 ──
+  g += '<ellipse cx="300" cy="318" rx="184" ry="44" fill="#7b6d57"/>';
+  g += '<path d="M116 318 q184 58 368 0 L484 344 q-184 56 -368 0 z" fill="#a8987c"/>';
+  g += '<ellipse cx="300" cy="312" rx="180" ry="40" fill="#bdae90"/>';
+  // 碗碟
+  var dishes = [[196,306,17],[248,300,14],[300,296,19],[352,300,14],[404,306,17],[272,316,12],[330,316,12]];
+  dishes.forEach(function(d){
+    g += '<ellipse cx="'+d[0]+'" cy="'+d[1]+'" rx="'+d[2]+'" ry="'+(d[2]*0.42)+'" fill="#ddd4bb"/>';
+    g += '<ellipse cx="'+d[0]+'" cy="'+(d[1]-1.5)+'" rx="'+(d[2]*0.7)+'" ry="'+(d[2]*0.28)+'" fill="#b9ae94"/>';
+  });
+
+  // ── 围桌而坐的七个大人 ──
+  function adult(x, y, k, tone){
+    var s='';
+    s += '<path d="M'+(x-30*k)+' '+(y+96*k)+' q0 -'+(46*k)+' '+(30*k)+' -'+(46*k)+
+         ' q'+(30*k)+' 0 '+(30*k)+' '+(46*k)+' z" fill="'+tone+'"/>';   // 肩与身
+    s += '<circle cx="'+x+'" cy="'+(y+16*k)+'" r="'+(19*k)+'" fill="'+tone+'"/>'; // 头
+    s += '<rect x="'+(x-5*k)+'" y="'+(y+30*k)+'" width="'+(10*k)+'" height="'+(16*k)+'" fill="'+tone+'"/>'; // 脖子
+    return s;
+  }
+  g += adult(168, 210, 1.00, '#57503f');
+  g += adult(232, 196, 1.02, '#4f4939');
+  g += adult(300, 188, 1.10, '#5c5442');   // 正中：抱孩子的母亲
+  g += adult(368, 196, 1.02, '#514a3a');
+  g += adult(432, 210, 1.00, '#57503f');
+  g += adult(206, 268, 0.90, '#4b4535');
+  g += adult(396, 268, 0.90, '#4b4535');
+
+  // ── 正中间怀里的婴儿：整张照片唯一被光照到的东西 ──
+  g += '<ellipse cx="300" cy="258" rx="21" ry="15" fill="#f2ead2"/>';
+  g += '<circle cx="300" cy="250" r="9" fill="#e6dcbe"/>';
+  g += '<ellipse cx="300" cy="258" rx="21" ry="15" fill="none" stroke="#cfc4a4" stroke-width="1.5"/>';
+
+  return '<svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">'+g+'</svg>';
+}
+
+document.getElementById('base').innerHTML = scene(true);
+document.getElementById('zoom').innerHTML = scene(true);
+
+var stage = document.getElementById('stage'),
+    lens  = document.getElementById('lens'),
+    zoom  = document.getElementById('zoom'),
+    found = document.getElementById('found');
+var Z = 3.2, R = 95, discovered = false;
+
+/* 镜子在 600x420 画布上的范围 */
+var MIRROR = {x1:62, y1:48, x2:184, y2:138};
+
+function move(cx, cy){
+  var r = stage.getBoundingClientRect();
+  var x = cx - r.left, y = cy - r.top;
+  if (x<0||y<0||x>r.width||y>r.height) { lens.classList.remove('on'); return; }
+  lens.classList.add('on');
+  lens.style.left = (x - R) + 'px';
+  lens.style.top  = (y - R) + 'px';
+  zoom.style.width  = (r.width  * Z) + 'px';
+  zoom.style.height = (r.height * Z) + 'px';
+  zoom.style.left = (-(x * Z) + R) + 'px';
+  zoom.style.top  = (-(y * Z) + R) + 'px';
+
+  // 换算到 600x420 坐标
+  var vx = x / r.width * 600, vy = y / r.height * 420;
+  var inMirror = vx>MIRROR.x1 && vx<MIRROR.x2 && vy>MIRROR.y1 && vy<MIRROR.y2;
+  found.classList.toggle('on', inMirror);
+  if (inMirror && !discovered) {
+    discovered = true;
+    setTimeout(reveal, 900);
+  }
+}
+
+stage.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
+stage.addEventListener('mouseleave', function(){ lens.classList.remove('on'); found.classList.remove('on'); });
+stage.addEventListener('touchstart', function(e){
+  e.preventDefault(); document.getElementById('tapmore').style.display='inline';
+  move(e.touches[0].clientX, e.touches[0].clientY);
+}, {passive:false});
+stage.addEventListener('touchmove', function(e){
+  e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY);
+}, {passive:false});
+
+function reveal(){
+  document.getElementById('after').classList.add('show');
+  CY.unlock('phone.photo');
+  CY.note('mirror-girl','满月宴的全家福里，她只在镜子里',
+    '1994年6月12日，弟弟满月，七个大人围着八仙桌。陈屿五岁，不在照片里——她站在堂屋门外，被墙上的镜子照进来一点点。照片背面她妈只写了一个名字：默。');
+}
+</script>
+</body></html>

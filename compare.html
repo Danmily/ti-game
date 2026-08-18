@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06_笔迹.psd — 比对</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  body.sk-doc { padding-bottom:140px; }
+  .lab { max-width:820px;margin:0 auto;background:#f6f1e4;padding:44px 46px 50px;
+         box-shadow:0 18px 60px rgba(0,0,0,.55); position:relative; }
+  .lab h1 { text-align:center;font-size:20px;letter-spacing:6px;font-weight:400;margin:0 0 6px; }
+  .lab .sub { text-align:center;font-size:12px;letter-spacing:3px;color:#6b6255;margin-bottom:34px; }
+
+  .pair { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; }
+  .spec { width:290px; }
+  .spec .cap { text-align:center;font-size:12.5px;color:#5f5849;line-height:1.9;margin-bottom:12px; }
+  .glyphbox { position:relative; width:290px; height:290px; margin:0 auto;
+              background:#ece5d3; border:1px solid #b6ab92; }
+  .glyphbox::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(to right, transparent 49.6%, rgba(150,60,50,.16) 49.6% 50.4%, transparent 50.4%),
+      linear-gradient(to bottom, transparent 49.6%, rgba(150,60,50,.16) 49.6% 50.4%, transparent 50.4%);
+  }
+  .glyph {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Kaiti SC','STKaiti','KaiTi',serif; font-size:200px; line-height:1;
+    color:#16233f; user-select:none;
+  }
+  .glyph.b { transform: rotate(-2.5deg) scale(.96); color:#1b2c4e; }
+
+  .hs { position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px;
+        border:2px solid rgba(150,60,50,.0); border-radius:50%; cursor:pointer;
+        transition: border-color .2s, background .25s, transform .2s; }
+  .hs:hover { border-color:rgba(150,60,50,.55); background:rgba(200,150,40,.14); transform:scale(1.08); }
+  .hs.sel  { border-color:#b3352c; background:rgba(179,53,44,.2); }
+  .hs.done { border-color:#1a7a3c; background:rgba(26,122,60,.18); cursor:default; }
+  .hs .num { position:absolute; top:-9px; right:-9px; width:19px;height:19px;border-radius:50%;
+             background:#1a7a3c;color:#fff;font-size:11px;font-family:var(--hei);
+             display:none; align-items:center;justify-content:center; }
+  .hs.done .num { display:flex; }
+
+  .feat { max-width:600px;margin:34px auto 0; }
+  .feat .f { display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(120,110,90,.22);
+             font-size:13.5px;line-height:1.9;color:#7a7263; }
+  .feat .f b { flex:none;width:20px; }
+  .feat .f.on { color:#1e1c17; }
+  .feat .f.on::after { content:'✓'; margin-left:auto; color:#1a7a3c; }
+
+  .status { text-align:center;margin-top:24px;font-size:13.5px;color:#8a8172;min-height:1.6em; }
+  .status.bad { color:#b3352c; }
+
+  .verdict { max-width:620px;margin:36px auto 0;padding:26px 30px;
+             background:rgba(122,58,52,.07); border-left:3px solid rgba(122,58,52,.5);
+             font-size:14.5px; line-height:2.5; color:#332e26; display:none; }
+  .verdict.show { display:block; animation: fadein .9s both; }
+  .verdict b { color:#8c2f26; }
+</style>
+</head>
+<body class="sk-doc">
+
+<div class="lab fadein">
+  <h1>笔 迹 比 对</h1>
+  <div class="sub">03_放弃入学资格申请书 · 签名　／　04_记账本 · 七月廿六</div>
+
+  <div class="pair">
+    <div class="spec">
+      <div class="cap"><b>检材</b><br>《放弃入学资格申请书》申请人签名<br>2007-07-26</div>
+      <div class="glyphbox" id="gA"><div class="glyph">屿</div></div>
+    </div>
+    <div class="spec">
+      <div class="cap"><b>样本</b><br>记账本「屿 复读费 1200」<br>2007-07-26 · 王秀兰</div>
+      <div class="glyphbox" id="gB"><div class="glyph b">屿</div></div>
+    </div>
+  </div>
+
+  <div class="feat" id="feats">
+    <div class="f" data-i="0"><b>①</b><span>「山」字旁第一竖的<b>起笔顿点</b>——两处都是先向左下压一下再走。</span></div>
+    <div class="f" data-i="1"><b>②</b><span>「与」的<b>横折转角</b>——两处都写成了方角，不是圆转。</span></div>
+    <div class="f" data-i="2"><b>③</b><span>末笔的<b>收锋回勾</b>——两处收笔都向上带出一个很小的钩。</span></div>
+  </div>
+
+  <div class="status" id="st">在两个字上，把同一处特征点出来。（先点一边，再点另一边）</div>
+
+  <div class="verdict" id="vd">
+    <p style="margin:0 0 14px">三处起笔、转折、收锋，完全一致。</p>
+    <p style="margin:0 0 14px"><b>《放弃入学资格申请书》上的「陈屿」，是王秀兰写的。</b></p>
+    <p style="margin:0 0 14px">
+      2007 年 7 月 26 日，她在同一张桌子上，先替女儿签了放弃入学，
+      然后翻开账本，记下一行：屿 复读费 1200。
+    </p>
+    <p style="margin:0">
+      她把女儿的大学卖了四万，又在同一天，给女儿交了一千二的复读费。<br>
+      这两件事在她心里，一点都不矛盾。
+    </p>
+    <p style="margin:22px 0 0;font-size:13px;color:#6b6255">
+      → 手机备份的解锁密码：备份工具用的是机主<b>身份证上的出生日期</b>，六位。
+    </p>
+    <p style="margin:14px 0 0"><a href="pan-files.html" style="color:#8c2f26">回到网盘 →</a></p>
+  </div>
+</div>
+
+<div class="docnav"><a href="doc-index.html">← 文件列表</a><a href="pan-files.html">网盘 →</a></div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('doc.giveup','doc-index.html');
+
+/* 三处特征在字面上的位置（百分比） */
+var SPOTS = [
+  { i:0, a:[26,40], b:[24,43] },   // 山字旁起笔
+  { i:1, a:[74,33], b:[76,36] },   // 与的横折转角
+  { i:2, a:[63,74], b:[61,77] }    // 收锋回勾
+];
+
+function place(box, side){
+  SPOTS.forEach(function(s){
+    var p = s[side];
+    var d = document.createElement('div');
+    d.className = 'hs';
+    d.style.left = p[0] + '%';
+    d.style.top  = p[1] + '%';
+    d.dataset.i = s.i; d.dataset.side = side;
+    d.innerHTML = '<span class="num">' + (s.i+1) + '</span>';
+    box.appendChild(d);
+  });
+}
+place(document.getElementById('gA'), 'a');
+place(document.getElementById('gB'), 'b');
+
+var sel = null, found = {}, st = document.getElementById('st');
+
+document.querySelectorAll('.hs').forEach(function(el){
+  el.addEventListener('click', function(){
+    if (el.classList.contains('done')) return;
+
+    if (!sel) { sel = el; el.classList.add('sel'); st.className='status'; st.textContent='再点另一个字上对应的位置。'; return; }
+    if (sel === el) { sel.classList.remove('sel'); sel = null; st.textContent=''; return; }
+
+    if (sel.dataset.side === el.dataset.side) {
+      sel.classList.remove('sel'); sel = el; el.classList.add('sel');
+      st.className='status'; st.textContent='要在两个不同的字上各点一处。';
+      return;
+    }
+
+    if (sel.dataset.i === el.dataset.i) {
+      sel.classList.remove('sel'); sel.classList.add('done'); el.classList.add('done');
+      found[el.dataset.i] = 1; sel = null;
+      document.querySelector('.f[data-i="'+el.dataset.i+'"]').classList.add('on');
+      var n = Object.keys(found).length;
+      st.className='status';
+      st.textContent = n < 3 ? ('特征 ' + n + ' / 3 已对上。') : '';
+      if (n === 3) finish();
+    } else {
+      sel.classList.remove('sel'); sel = null;
+      st.className='status bad'; st.textContent='这两处不是同一个特征。再看看。';
+    }
+  });
+});
+
+function finish(){
+  document.getElementById('vd').classList.add('show');
+  CY.unlock('doc.compare');
+  CY.note('handwriting','签名是母亲写的',
+    '《放弃入学资格申请书》上的「陈屿」三个字，与母亲王秀兰记账本上的笔迹三处特征完全一致。2007年7月26日，母亲替女儿签了放弃入学，同一天给女儿交了1200块复读费。');
+  CY.note('deadlock-2','第二把锁：证据链的核心签字人是她妈',
+    '要证明她没有自愿放弃入学，唯一的关键物证就是这份伪造签名。而伪造者是她母亲。举报顶替，第一个被追刑责的人是王秀兰。');
+  setTimeout(function(){
+    document.getElementById('vd').scrollIntoView({behavior:'smooth', block:'center'});
+  }, 500);
+}
+</script>
+</body></html>

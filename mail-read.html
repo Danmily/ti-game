@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>草稿 — 126 邮箱</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .navr { display:flex;justify-content:space-between;margin-top:26px;font-size:13px; }
+  .navr a { color:#8b95a1;text-decoration:none; }
+  .navr a:hover { color:#c8332b; }
+  .navr a.off { opacity:.3;pointer-events:none; }
+  .empt { font-family:var(--song);font-size:15px;color:#b0b8c1;line-height:2.6; }
+  .stamp2 { display:inline-block;margin-top:30px;font-size:11.5px;color:#c8332b;
+            border:1px solid rgba(200,51,43,.4);padding:4px 12px;border-radius:2px;letter-spacing:2px; }
+</style>
+</head>
+<body class="sk-mail">
+<div class="mhead"><div class="in"><b>126 网易免费邮</b>
+  <span>wangxiulan1968@126.com</span></div></div>
+
+<div class="mbody">
+  <div class="side">
+    <a href="#">收件箱 (0)</a>
+    <a href="mail-drafts.html" class="on">草稿箱 (17)</a>
+    <a href="mail-sent.html" id="sentlink">已发送 (1)</a>
+  </div>
+  <div class="reading" id="rd"></div>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/letters.js"></script>
+<script>
+CY.gate('mail','mail.html');
+
+var i = Math.max(0, Math.min(LETTERS.length-1, parseInt(new URLSearchParams(location.search).get('i')||'0',10)));
+var m = LETTERS[i];
+
+var read = {};
+try { read = JSON.parse(localStorage.getItem('ti.mailread')||'{}'); } catch(e){}
+read[i] = 1;
+localStorage.setItem('ti.mailread', JSON.stringify(read));
+
+document.getElementById('rd').innerHTML =
+  '<h2>' + m.s + '</h2>' +
+  '<div class="mh">' +
+    '发件人：王秀兰 &lt;wangxiulan1968@126.com&gt;<br>' +
+    '收件人：陈屿 &lt;chenyu0903@126.com&gt;<br>' +
+    '存草稿时间：' + m.d + '　·　第 ' + (i+1) + ' / 17 封' +
+  '</div>' +
+  (m.empty
+    ? '<div class="empt">这一封她打开了，什么都没写。<br>存草稿时间显示为 23:41。<br>上一次操作和这次之间，隔了十三天。</div>'
+    : '<div class="mc">' + m.t + '</div>') +
+  '<div class="stamp2">未 发 送</div>' +
+  '<div class="navr">' +
+    '<a href="mail-read.html?i=' + (i-1) + '" class="' + (i===0?'off':'') + '">← 上一封</a>' +
+    '<a href="mail-drafts.html">草稿箱</a>' +
+    '<a href="mail-read.html?i=' + (i+1) + '" class="' + (i===LETTERS.length-1?'off':'') + '">下一封 →</a>' +
+  '</div>';
+
+/* 读到第 9 封和第 16 封时入账 */
+if (i === 8) CY.note('mom-regret','她回完那三条就后悔了',
+  '2018年9月11日，母亲用三条短信堵死了女儿说出真相的路。当晚她在草稿箱写下：那三条不是人说的话，我知道。但是我还是要说，我没有别的办法了。这封信写完了，没有发。');
+if (i === 15) CY.note('sixteen-sorry','她写了十六回对不起',
+  '2019年5月6日凌晨，第十六封草稿：我这辈子没跟人说过这三个字。我写在这儿了。你看不看得见我不知道。我写了十六回了。');
+
+if (i === LETTERS.length - 1) {
+  CY.unlock('mail.sent');
+  CY.note('draft-17','第十七封是空的',
+    '2019年5月19日，她打开了第十七封，一个字都没写。第二天，这个邮箱发出了它唯一的一封邮件。');
+}
+if (!CY.has('mail.sent')) {
+  var sl = document.getElementById('sentlink');
+  sl.style.opacity='.4'; sl.style.pointerEvents='none';
+}
+</script>
+</body></html>

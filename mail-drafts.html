@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>草稿箱 — 126 邮箱</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .banner { background:#fff;border:1px solid #e8eaed;border-bottom:0;padding:18px 22px;
+            font-size:13px;line-height:2.1;color:#6b7684;margin:22px 0 0; }
+  .banner b { color:#333; }
+  .lrow .no { width:26px;flex:none;color:#c0c7cf;font-family:var(--mono);font-size:11.5px; }
+  .lrow.read .sj { color:#a8b0ba; }
+</style>
+</head>
+<body class="sk-mail">
+<div class="mhead"><div class="in"><b>126 网易免费邮</b>
+  <span>wangxiulan1968@126.com</span></div></div>
+
+<div class="mbody">
+  <div class="side">
+    <a href="#">收件箱 <span style="color:#b8c0c9">(0)</span></a>
+    <a href="mail-drafts.html" class="on">草稿箱 (17)</a>
+    <a href="mail-sent.html" id="sentlink">已发送 (1)</a>
+    <a href="#">垃圾邮件 (0)</a>
+  </div>
+
+  <div style="flex:1;min-width:0">
+    <div class="banner">
+      收件箱空的。垃圾邮件空的。<br>
+      这个邮箱三年里只做过一件事：<b>往草稿箱里存东西。</b><br>
+      收件人一栏，十七封全是同一个地址——<b>chenyu0903@126.com</b>。
+    </div>
+    <div class="list" id="list" style="margin-top:0"></div>
+    <p style="margin-top:18px;font-size:12.5px">
+      <a href="pan-files.html" style="color:#8b95a1;text-decoration:none">← 回网盘</a></p>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/letters.js"></script>
+<script>
+CY.gate('mail','mail.html');
+
+var read = {};
+try { read = JSON.parse(localStorage.getItem('ti.mailread')||'{}'); } catch(e){}
+
+var L = document.getElementById('list');
+LETTERS.forEach(function(m,i){
+  var a = document.createElement('a');
+  a.className = 'lrow unsent' + (read[i] ? ' read' : '');
+  a.href = 'mail-read.html?i=' + i;
+  a.innerHTML =
+    '<span class="no">' + (i+1) + '</span>' +
+    '<span class="to">收件人 陈屿</span>' +
+    '<span class="sj">' + (m.empty ? '<span style="color:#c0c7cf">（正文为空）</span>' : m.t.split('\n')[0]) + '</span>' +
+    '<span class="dt">' + m.d.slice(0,10) + '</span>';
+  L.appendChild(a);
+});
+
+if (!CY.has('mail.sent')) {
+  var sl = document.getElementById('sentlink');
+  sl.style.opacity = '.4'; sl.style.pointerEvents = 'none';
+  sl.textContent = '已发送 (1)';
+}
+</script>
+</body></html>

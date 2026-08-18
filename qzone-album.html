@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相册 — 陈屿的空间</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .albtitle { font-size:12px;color:#8e7ba8;letter-spacing:3px;margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:14px; margin-bottom:38px;}
+  .th { position:relative; aspect-ratio:4/3; border:1px solid rgba(200,170,230,.22);
+        border-radius:3px; overflow:hidden; cursor:pointer; background:#221a30;
+        transition: transform .2s, box-shadow .2s;}
+  .th:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(0,0,0,.5); }
+  .th .cap { position:absolute;left:0;right:0;bottom:0;padding:7px 9px;font-size:11px;
+             background:linear-gradient(transparent,rgba(0,0,0,.82));color:#d9cbe8;}
+  .th .ph { position:absolute; inset:0; filter: sepia(.35) contrast(.94) brightness(.88); }
+
+  /* lightbox */
+  #lb { position:fixed; inset:0; background:rgba(6,4,10,.93); z-index:9500;
+        display:none; align-items:center; justify-content:center; padding:34px 18px; overflow-y:auto;}
+  #lb.open { display:flex; }
+  #lb .in { max-width:640px; width:100%; }
+  #lb .cl { position:absolute;top:18px;right:24px;color:#c9b6e0;font-size:13px;
+            background:none;border:1px solid rgba(200,170,230,.3);border-radius:16px;padding:6px 16px;}
+  #lb .desc { color:#b7a6cc; font-family:var(--song); font-size:13px; line-height:2; margin-top:18px;}
+
+  /* 复印件质感 */
+  .copy { background:#efe9db; color:#1e1c19; padding:26px 24px; font-family:var(--song);
+          box-shadow:0 14px 44px rgba(0,0,0,.6); position:relative; }
+  .copy::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+    background:repeating-linear-gradient(91deg,rgba(0,0,0,.03) 0 1px,transparent 1px 5px);}
+  .copy table { width:100%; border-collapse:collapse; font-size:12.5px;}
+  .copy td { border:1px solid #7a3a34; padding:8px 8px; }
+  .copy td.k { background:rgba(122,58,52,.07); width:34%; letter-spacing:1px;}
+  .copy h4 { text-align:center;margin:0 0 4px;font-size:16px;letter-spacing:6px;color:#7a3a34;font-weight:400;}
+  .copy .sm { text-align:center;font-size:10.5px;color:#8a7f6d;margin-bottom:16px;letter-spacing:2px;}
+
+  /* 网页截图质感 */
+  .shot { background:#fff; color:#222; font-family:var(--hei); font-size:12.5px;
+          box-shadow:0 14px 44px rgba(0,0,0,.6);}
+  .shot .sbar { background:#1a5a9e;color:#fff;padding:7px 12px;font-size:11.5px;}
+  .shot .sbody { padding:22px 24px 30px; }
+  .shot table { width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}
+  .shot td { border:1px solid #d6d6d6; padding:9px 10px;}
+  .shot td.k { background:#f3f6fa; width:38%;}
+
+  /* 车票 */
+  .ticket { background:#f2ede1;color:#2a2620;font-family:var(--mono);padding:22px 24px;
+            box-shadow:0 14px 44px rgba(0,0,0,.6); border-top:6px solid #9b3c31; font-size:13px; line-height:2.1;}
+</style>
+</head>
+<body class="sk-qzone">
+<div class="zwrap">
+  <div class="banner fadein">
+    <h1>陈 屿 的 空 间</h1>
+    <div class="sig">个性签名：距离高考还有 0 天</div>
+    <div class="cnt">相册 2 个 · 照片 6 张</div>
+  </div>
+  <nav>
+    <a href="qzone.html">主页</a><a href="qzone-blog.html">日志</a>
+    <a href="qzone-msg.html">留言板</a><a href="qzone-album.html" class="on">相册</a>
+  </nav>
+  <div class="board">
+
+    <div class="albtitle">补 习 三 班 · 2008</div>
+    <div class="grid">
+      <div class="th" data-i="0"><div class="ph" id="p0"></div><div class="cap">全班合影</div></div>
+      <div class="th" data-i="1"><div class="ph" id="p1"></div><div class="cap">走廊尽头</div></div>
+      <div class="th" data-i="2"><div class="ph" id="p2"></div><div class="cap">课桌</div></div>
+    </div>
+
+    <div class="albtitle">零 零 碎 碎</div>
+    <div class="grid">
+      <div class="th" data-i="3"><div class="ph" id="p3"></div><div class="cap">扫描0012</div></div>
+      <div class="th" data-i="4"><div class="ph" id="p4"></div><div class="cap">截图</div></div>
+      <div class="th" data-i="5"><div class="ph" id="p5"></div><div class="cap">票</div></div>
+    </div>
+
+    <a class="back" href="qzone.html">← 回主页</a>
+  </div>
+</div>
+
+<div id="lb"><button class="cl" type="button">关闭</button><div class="in"></div></div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('pan','pan.html');
+
+/* 用 SVG 画出老照片的剪影，不是真照片，但比占位图诚实 */
+function svgPhoto(inner, bg){
+  return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" ' +
+         'style="width:100%;height:100%;display:block">' +
+         '<rect width="400" height="300" fill="'+bg+'"/>' + inner +
+         '<rect width="400" height="300" fill="url(#gr)" opacity="0"/></svg>';
+}
+var people = '';
+for (var r=0;r<3;r++){
+  for (var c=0;c<9;c++){
+    var x = 30+c*42, y = 150+r*44, s = 1-r*0.06;
+    people += '<circle cx="'+x+'" cy="'+y+'" r="'+(11*s)+'" fill="#5c5348"/>' +
+              '<path d="M'+(x-16*s)+' '+(y+34*s)+' q'+(16*s)+' -'+(22*s)+' '+(32*s)+' 0 z" fill="#5c5348"/>';
+  }
+}
+var PH = {
+  p0: svgPhoto('<rect y="0" width="400" height="120" fill="#8d8574"/>' +
+      '<rect x="0" y="112" width="400" height="10" fill="#6f685a"/>' + people, '#b7ad99'),
+
+  p1: svgPhoto(
+      '<rect x="0" y="0" width="400" height="300" fill="#9a9384"/>' +
+      '<rect x="40" y="0" width="320" height="300" fill="#7e7768"/>' +
+      '<rect x="150" y="60" width="130" height="150" fill="#d8d2c0"/>' +
+      '<rect x="150" y="60" width="130" height="150" fill="none" stroke="#54503f" stroke-width="7"/>' +
+      '<line x1="150" y1="135" x2="280" y2="135" stroke="#54503f" stroke-width="5"/>' +
+      '<line x1="215" y1="60" x2="215" y2="210" stroke="#54503f" stroke-width="5"/>' +
+      '<rect x="196" y="118" width="42" height="12" fill="#c8bfa4" opacity=".95" transform="rotate(-8 217 124)"/>',
+      '#8d8574'),
+
+  p2: svgPhoto(
+      '<rect x="0" y="150" width="400" height="150" fill="#7d6a52"/>' +
+      '<rect x="60" y="176" width="180" height="120" fill="#8f7a5e"/>' +
+      '<rect x="96" y="150" width="120" height="34" fill="#e2dccb" transform="rotate(-3 156 167)"/>' +
+      '<text x="156" y="174" font-size="17" fill="#7a3a34" text-anchor="middle" ' +
+      'font-family="serif" transform="rotate(-3 156 167)">还有 0 天</text>',
+      '#63513c'),
+
+  p3: '<div class="copy"><h4>常住人口登记卡</h4><div class="sm">中华人民共和国居民户口簿</div>' +
+      '<table>' +
+      '<tr><td class="k">姓　名</td><td>陈　屿</td></tr>' +
+      '<tr><td class="k">户主或与户主关系</td><td><b>之　女</b></td></tr>' +
+      '<tr><td class="k">性　别</td><td>女</td></tr>' +
+      '<tr><td class="k">出生日期</td><td><b>1990 年 1 月 1 日</b></td></tr>' +
+      '<tr><td class="k">籍　贯</td><td>山东省沭河县</td></tr>' +
+      '<tr><td class="k">何时由何地迁来本县</td><td>1999 年 8 月 由本县王庄乡陈家洼迁入</td></tr>' +
+      '<tr><td class="k">户主姓名</td><td><b>王建军</b></td></tr>' +
+      '</table>' +
+      '<div style="margin-top:14px;font-size:11px;color:#6d6455;text-align:right">' +
+      '登记日期：1999 年 8 月 24 日</div></div>',
+
+  p4: '<div class="shot"><div class="sbar">2007年山东省普通高校招生录取信息查询 — Microsoft Internet Explorer</div>' +
+      '<div class="sbody"><b style="font-size:14px">考生录取轨迹查询</b>' +
+      '<table>' +
+      '<tr><td class="k">考生号</td><td>07370624&#8203;1103</td></tr>' +
+      '<tr><td class="k">姓　名</td><td>陈屿</td></tr>' +
+      '<tr><td class="k">科　类</td><td>文史</td></tr>' +
+      '<tr><td class="k">总　分</td><td style="color:#b3231f"><b>657</b></td></tr>' +
+      '<tr><td class="k">档案状态</td><td style="color:#1a7a3c"><b>录取</b></td></tr>' +
+      '<tr><td class="k">录取院校</td><td><b>山东师范大学</b></td></tr>' +
+      '<tr><td class="k">录取专业</td><td>汉语言文学</td></tr>' +
+      '<tr><td class="k">录取日期</td><td>2007-07-18</td></tr>' +
+      '</table>' +
+      '<div style="margin-top:14px;font-size:11px;color:#888">查询时间：2008-10-24 23:51:07</div>' +
+      '</div></div>',
+
+  p5: '<div class="ticket">沭 河 汽 车 站<br>' +
+      '———————————————<br>' +
+      '沭河 → 济南<br>' +
+      '2008年10月25日 06:20<br>' +
+      '票价 ￥43.00　全票<br>' +
+      '座号 17<br>' +
+      '———————————————<br>' +
+      '<span style="font-size:11px;color:#7a6f60">（背面用圆珠笔写着一行字：<br>' +
+      '　「文学院公示栏　三楼东」）</span></div>'
+};
+['p0','p1','p2'].forEach(function(k){ document.getElementById(k).innerHTML = PH[k]; });
+['p3','p4','p5'].forEach(function(k){
+  document.getElementById(k).innerHTML =
+    '<div style="transform:scale(.42);transform-origin:top left;width:238%;height:238%;pointer-events:none">'+PH[k]+'</div>';
+});
+
+var DESC = [
+  '补习三班全班合影，2008年5月。第三排最右边的位置是空的——她那天请了假。',
+  '走廊尽头那扇窗。玻璃裂了，用透明胶带粘着。她在日志里写过：要是那扇窗户不响，周老师可能就会看她了。',
+  '课桌上的倒计时牌，停在「还有 0 天」。她的 QQ 签名十年没换，也是这一句。',
+  '户口簿第二页的复印件。她自己扫下来存在空间里的。<br>出生日期：1990 年 1 月 1 日。户主：王建军——她的舅舅。<br>1999 年 8 月，她十岁，被从自己家迁了出去。',
+  '2008 年 10 月 24 日深夜，她查了 2007 年的录取轨迹。<br>总分 657，档案状态：录取，山东师范大学汉语言文学。<br>录取日期 2007 年 7 月 18 日——那时候，她已经在补习三班坐了两个月。',
+  '第二天早上六点二十的长途汽车票，沭河到济南。<br>票背面写着：文学院公示栏，三楼东。<br>她去看了。'
+];
+
+var lb = document.getElementById('lb'), lbin = lb.querySelector('.in');
+document.querySelectorAll('.th').forEach(function(t){
+  t.addEventListener('click', function(){
+    var i = +t.dataset.i;
+    lbin.innerHTML = PH['p'+i] + '<div class="desc">' + DESC[i] + '</div>';
+    lb.classList.add('open');
+    if (i === 3) CY.note('hukou-1990','户口本上她生于 1990 年 1 月 1 日',
+      '补办户口、出生日期不详的孩子，一律填 1 月 1 日。她真实的生日是 9 月 3 日。户主是舅舅王建军，1999 年 8 月迁入。');
+    if (i === 4) CY.note('luqu-657','她 2007 年被录取了',
+      '总分 657，录取院校山东师范大学汉语言文学，录取日期 2007-07-18。可她当时正在补习三班复读。');
+    if (i === 5) CY.note('trip-jinan','2008 年 10 月 25 日，她去了济南',
+      '查到录取轨迹的第二天早上六点二十，她坐车去了济南，目的地写在车票背面：文学院公示栏，三楼东。');
+  });
+});
+lb.addEventListener('click', function(e){
+  if (e.target === lb || e.target.classList.contains('cl')) lb.classList.remove('open');
+});
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

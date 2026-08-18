@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>录音 — 手机备份</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .rec { max-width:660px;margin:0 auto; }
+  .player { background:#262a31;border-radius:6px;padding:26px 28px 22px;margin-bottom:22px; }
+  .player h2 { margin:0 0 4px;font-size:15px;font-weight:600;color:#eceff3; }
+  .player .meta { font-size:11.5px;color:#6e7883;font-family:var(--mono);margin-bottom:20px; }
+  .wave { height:56px;display:flex;align-items:center;gap:2px;margin-bottom:14px; }
+  .wave i { flex:1;background:#39414c;border-radius:1px;transition:background .12s; }
+  .wave i.on { background:#5b8fc4; }
+  .ctrl { display:flex;align-items:center;gap:16px; }
+  .ctrl button { width:42px;height:42px;border-radius:50%;border:0;background:#3f6f9e;color:#fff;
+                 font-size:14px;display:flex;align-items:center;justify-content:center; }
+  .ctrl .t { font-family:var(--mono);font-size:12px;color:#8b949f; }
+  .ctrl .hintx { margin-left:auto;font-size:11.5px;color:#6e7883; }
+
+  .script { background:#22262c;border-radius:6px;padding:24px 26px 30px;min-height:320px; }
+  .script .ln { display:flex;gap:14px;padding:7px 0;font-size:14px;line-height:1.95;
+                opacity:0; transform:translateY(4px); transition:opacity .5s, transform .5s; }
+  .script .ln.show { opacity:1; transform:none; }
+  .script .tm { flex:none;width:52px;font-family:var(--mono);font-size:11px;color:#5f6872;padding-top:5px; }
+  .script .sp { flex:none;width:46px;color:#8b949f;font-size:13px;padding-top:1px; }
+  .script .tx { flex:1;min-width:0;color:#d3d9e0; }
+  .script .ln.amb .tx { color:#69727d; font-style:normal; }
+  .script .ln.key .tx { color:#f0e2b8; }
+  .after { max-width:660px;margin:26px auto 0;padding:22px 24px;background:#2a2f37;
+           border-left:3px solid #4a5563;font-size:13.5px;line-height:2.3;color:#a8b2bd;
+           display:none; }
+  .after.show { display:block; animation: fadein .9s both; }
+</style>
+</head>
+<body class="sk-phone">
+<div class="head"><div class="in"><b>手机数据备份工具 v3.2</b>
+  <span class="dev">录音 · 14 段</span></div></div>
+
+<div class="wrap">
+  <div class="tabs">
+    <a href="phone-sms.html">短信</a><a href="phone-rec.html" class="on">录音</a>
+    <a href="phone-photo.html">照片</a><a href="phone-bank.html">银行通知</a>
+  </div>
+
+  <div class="rec">
+    <div class="player">
+      <h2>新录音 12</h2>
+      <div class="meta">2019-03-15 18:32　·　时长 04:07　·　4.1 MB　·　未命名</div>
+      <div class="wave" id="wave"></div>
+      <div class="ctrl">
+        <button type="button" id="play">▶</button>
+        <span class="t" id="tt">00:00 / 04:07</span>
+        <span class="hintx">她把手机放在桌上，没有说过话。　<a href="#" id="skip" style="color:#7fa3c9;text-decoration:none">直接看全文</a></span>
+      </div>
+    </div>
+
+    <div class="script" id="script"></div>
+  </div>
+
+  <div class="after" id="after">
+    四分零七秒。<br>
+    一家人在这张桌子上说了鱼、说了辣、说了房本、说了姑父的病、说了汤好喝。<br><br>
+    <b style="color:#e4dcc4">整段录音里，只有一句话是对她说的：</b><br>
+    <b style="color:#f0e2b8;font-size:15px">「屿，把醋递给我。」</b><br><br>
+    两天后，她把这段录音和其他所有东西一起打了包。
+  </div>
+
+  <p style="max-width:660px;margin:22px auto 0;font-size:12.5px">
+    <a href="phone-sms.html" style="color:#7d8590;text-decoration:none">← 会话列表</a></p>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('phone','phone.html');
+
+var LINES = [
+  [0,   '', '［碗筷声。电视里在放新闻联播。］', 'amb'],
+  [14,  '妈', '默啊 你把这个鱼吃了 你媳妇不吃辣'],
+  [21,  '默', '妈我够了'],
+  [29,  '妈', '晓芳你多吃点 你现在是两个人'],
+  [36,  '晓芳', '够了妈 真够了'],
+  [48,  '爸', '（冲着电视）这个球踢的'],
+  [62,  '妈', '房本上加名的事 你们商量好没有'],
+  [69,  '默', '加吧 加了她心里踏实'],
+  [77,  '妈', '加。妈这儿还有点 到时候拿出来'],
+  [91,  '', '［只有碗筷声和电视声。二十一秒。］', 'amb'],
+  [112, '妈', '过年你姑要来 你姑父那个病又犯了'],
+  [125, '默', '知道了'],
+  [140, '', '［电视里在放广告。］', 'amb'],
+  [161, '妈', '默 你姐今年三十了'],
+  [166, '默', '嗯'],
+  [169, '妈', '也不说找一个'],
+  [173, '', '［沉默。］', 'amb'],
+  [190, '', '［碗筷声。］', 'amb'],
+  [204, '晓芳', '妈这个汤真好喝'],
+  [209, '妈', '好喝多喝点'],
+  [227, '', '［椅子响。有人起身。］', 'amb'],
+  [238, '妈', '屿，把醋递给我。', 'key'],
+  [242, '', '［塑料瓶碰到桌面的声音。］', 'amb'],
+  [247, '', '［录音结束。］', 'amb']
+];
+
+var TOTAL = 247;
+var wave = document.getElementById('wave');
+for (var i=0;i<86;i++){
+  var b = document.createElement('i');
+  var h = 8 + Math.abs(Math.sin(i*0.9)*Math.cos(i*0.31)) * 40;
+  if (i>60 && i<66) h = 6;
+  b.style.height = h.toFixed(0)+'px';
+  wave.appendChild(b);
+}
+var bars = wave.querySelectorAll('i');
+
+var box = document.getElementById('script');
+LINES.forEach(function(l,i){
+  var d = document.createElement('div');
+  d.className = 'ln' + (l[3] ? ' '+l[3] : '');
+  d.id = 'ln'+i;
+  d.innerHTML = '<span class="tm">'+fmt(l[0])+'</span>' +
+                '<span class="sp">'+(l[1]||'')+'</span>' +
+                '<span class="tx">'+l[2]+'</span>';
+  box.appendChild(d);
+});
+
+function fmt(s){ return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2); }
+
+var t = 0, raf = null, playing = false, startedAt = 0, baseT = 0;
+var btn = document.getElementById('play'), tt = document.getElementById('tt');
+var RATE = 16;   // 播放倍速：一秒真实时间 ≈ 16 秒录音
+
+function paint(){
+  tt.textContent = fmt(Math.min(t, TOTAL)) + ' / 04:07';
+  var p = Math.floor(t / TOTAL * bars.length);
+  for (var k = 0; k < bars.length; k++) bars[k].classList.toggle('on', k <= p);
+  LINES.forEach(function (l, i) {
+    if (t >= l[0]) document.getElementById('ln' + i).classList.add('show');
+  });
+}
+
+/* 用真实时间推进，切走再切回来不会卡住 */
+function tick(){
+  if (!playing) return;
+  t = baseT + (performance.now() - startedAt) / 1000 * RATE;
+  if (t >= TOTAL) { t = TOTAL; paint(); stop(); done(); return; }
+  paint();
+  raf = requestAnimationFrame(tick);
+}
+function stop(){ playing = false; btn.textContent = '▶'; cancelAnimationFrame(raf); }
+
+btn.addEventListener('click', function () {
+  if (playing) { baseT = t; stop(); return; }
+  if (t >= TOTAL) { t = 0; baseT = 0;
+    document.querySelectorAll('.ln').forEach(function(e){ e.classList.remove('show'); }); }
+  playing = true; btn.textContent = '❙❙';
+  baseT = t; startedAt = performance.now();
+  raf = requestAnimationFrame(tick);
+});
+
+document.getElementById('skip').addEventListener('click', function (e) {
+  e.preventDefault(); stop(); t = TOTAL; paint(); done();
+});
+
+var donefired = false;
+function done(){
+  if (donefired) return; donefired = true;
+  document.getElementById('after').classList.add('show');
+  CY.unlock('phone.rec');
+  CY.note('recording','四分零七秒里，只有一句话是对她说的',
+    '2019年3月15日的家庭晚饭录音。全家人谈鱼、谈房本、谈姑父的病，母亲当着她的面用第三人称说「你姐今年三十了」。整段录音里唯一一句对她说的话是：屿，把醋递给我。');
+}
+</script>
+</body></html>

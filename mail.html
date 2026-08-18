@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>126 邮箱 — 登录</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .lg { max-width:420px;margin:80px auto 0;background:#fff;border:1px solid #e5e7ea;
+        padding:36px 36px 32px;box-shadow:0 2px 14px rgba(40,50,60,.06); }
+  .lg h1 { margin:0 0 22px;font-size:16px;font-weight:600;color:#333; }
+  .lg .acc { background:#f7f8fa;border:1px solid #eceef1;padding:12px 14px;font-size:13px;
+             color:#5a6572;margin-bottom:16px;font-family:var(--mono); }
+  .lg .tip { font-size:12.5px;color:#8b95a1;line-height:2;margin-bottom:20px; }
+  .lg .tip b { color:#c8332b; }
+</style>
+</head>
+<body class="sk-mail">
+<div class="mhead"><div class="in"><b>126 网易免费邮</b>
+  <span>邮箱.url · 由 陈屿 保存于 2019-03-14</span></div></div>
+
+<div class="lg fadein">
+  <h1>登录</h1>
+  <div class="acc">wangxiulan1968@126.com</div>
+  <div class="tip">
+    这个邮箱不是她的。<br>
+    是 2016 年她妈让她帮着注册的——老人不会弄，让闺女弄。<br>
+    密码一直没改过。<br><br>
+    她在 .url 文件里给自己留了一句提示：<br>
+    <b>「= 她还我的那个数」</b>
+  </div>
+  <div id="lock"></div>
+</div>
+<p style="text-align:center;margin-top:22px;font-size:12.5px">
+  <a href="pan-files.html" style="color:#8b95a1;text-decoration:none">← 回网盘</a></p>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('phone.bank','pan-files.html');
+CY.lock({
+  mount:'#lock', placeholder:'密码', label:'登录', msgPass:'正在登录…',
+  check:function(v){ return parseFloat(v.replace(/[^0-9.]/g,'')) === 62500; },
+  msgWrong:'密码错误。',
+  hint:[
+    {after:2,text:'那个每月五百、还了十一年的人，一共还了多少。'},
+    {after:4,text:'62500'}
+  ],
+  onPass:function(){ CY.unlock('mail'); location.href='mail-drafts.html'; }
+});
+</script>
+</body></html>

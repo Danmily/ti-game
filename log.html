@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>access.log</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .blk { margin-bottom:34px; }
+  .blk h2 { color:#7fa889;font-size:12.5px;font-weight:400;letter-spacing:2px;margin:0 0 12px; }
+  .note { border-left:2px solid #33473a;padding:14px 18px;margin:20px 0 0;
+          color:#8fb598;font-family:var(--song);font-size:14px;line-height:2.3; }
+  .note b { color:#e0d3a8; }
+  .big { color:#e8c56a;font-size:15px; }
+  .go { display:inline-block;margin-top:40px;color:#cfe8d3;text-decoration:none;font-size:13px;
+        border:1px solid #33473a;padding:11px 24px;letter-spacing:3px;font-family:var(--song); }
+  .go:hover { background:#12211a; }
+</style>
+</head>
+<body class="sk-term">
+<div class="t">
+  <h1>access.log &nbsp;—&nbsp; pan.xxx.com/s/1qYuChenYu2007</h1>
+
+  <div class="blk">
+    <h2>／／ 分享创建</h2>
+<div class="ln"><span class="dim">2019-03-25 14:07</span>  115.62.**.**   POST /s/create                      201  <span class="dim">created by 沭河一中05级</span></div>
+  </div>
+
+  <div class="blk">
+    <h2>／／ 访问者 A</h2>
+<div class="ln"><span class="dim">2019-03-25 15:02</span>  1.199.**.**    GET  /s/1qYuChenYu2007              200</div>
+<div class="ln"><span class="dim">2019-03-25 15:02</span>  1.199.**.**    POST /s/verify   code=<span class="hot">0903</span>          200  OK</div>
+<div class="ln"><span class="dim">2019-03-25 15:11</span>  1.199.**.**    POST /blog/unlock code=<span class="hot">0903</span>        <span class="red">403  FAIL</span></div>
+<div class="ln"><span class="dim">2019-03-25 15:12</span>  1.199.**.**    POST /blog/unlock code=<span class="hot">0903</span>        <span class="red">403  FAIL</span></div>
+<div class="ln"><span class="dim">2019-03-25 15:14</span>  1.199.**.**    POST /blog/unlock code=0930        <span class="red">403  FAIL</span></div>
+<div class="ln"><span class="dim">2019-03-25 15:14</span>  1.199.**.**    POST /blog/unlock code=0309        <span class="red">403  FAIL</span></div>
+<div class="ln"><span class="dim">2019-03-25 15:15</span>  1.199.**.**    POST /blog/unlock code=8909        <span class="red">403  FAIL</span></div>
+<div class="ln"><span class="dim">…</span></div>
+<div class="ln"><span class="dim">2024-03-17 15:38</span>  1.199.**.**    POST /blog/unlock code=<span class="hot">0903</span>        <span class="red">403  FAIL</span></div>
+<div class="ln"><span class="dim">2024-03-17 15:40</span>  1.199.**.**    GET  /s/1qYuChenYu2007              200  <span class="dim">session end</span></div>
+<br>
+<div class="ln"><span class="dim">［汇总］</span> 1.199.**.**　2019-03-25 ～ 2024-03-17　共 <span class="hot">41</span> 次会话</div>
+<div class="ln">　　　　 每一次都终止在同一个页面：<span class="hot">/blog/unlock</span></div>
+<div class="ln">　　　　 尝试过的密码：0903（<span class="hot">37 次</span>）· 0930 · 0309 · 8909 · 199 · 1989 …</div>
+<div class="ln">　　　　 成功次数：<span class="red">0</span></div>
+<div class="ln">　　　　 归属地：广东省东莞市　·　同一台设备</div>
+
+    <div class="note">
+      她在短信里说的是：<b>「密码是我妈给我的那个生日。」</b><br>
+      访问者 A 以为是九月三号——她记了十几年、每年准点在贴吧顶帖的那个日子。<br>
+      她试了三十七次。<br><br>
+      她不知道，「我妈给我的那个生日」，指的是一月一号。<br>
+      <b>连唯一在找她的人，也不知道她还有另一个生日。</b>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h2>／／ 访问者 B</h2>
+<div class="ln"><span class="dim">2021-08-14 19:22</span>  112.234.**.**  GET  /s/1qYuChenYu2007              200</div>
+<div class="ln"><span class="dim">2021-08-14 19:22</span>  112.234.**.**  POST /s/verify   code=0903          200  OK</div>
+<div class="ln"><span class="dim">2021-08-14 19:26</span>  112.234.**.**  POST /blog/unlock code=<span class="hot">0101</span>        <span style="color:#9fd3a8">200  OK</span>　<span class="dim">← 第一次尝试</span></div>
+<div class="ln"><span class="dim">2021-08-14 19:31</span>  112.234.**.**  GET  /doc/giveup                   200</div>
+<div class="ln"><span class="dim">2021-08-14 19:38</span>  112.234.**.**  GET  /doc/ledger                   200</div>
+<div class="ln"><span class="dim">2021-08-14 19:44</span>  112.234.**.**  GET  /compare                      200</div>
+<div class="ln"><span class="dim">2021-08-14 19:52</span>  112.234.**.**  GET  /sms/mom                      200</div>
+<div class="ln"><span class="dim">2021-08-14 20:01</span>  112.234.**.**  GET  /mail/drafts                  200</div>
+<div class="ln"><span class="dim">2021-08-14 20:03</span>  112.234.**.**  GET  /mail/read?i=0 … i=16         200  <span class="dim">（17 封，逐封打开）</span></div>
+<div class="ln"><span class="dim">2021-08-14 20:09</span>  112.234.**.**  GET  /mail/sent                    200</div>
+<div class="ln"><span class="dim">　　　　　　　　　　</span>              <span class="hot">［ 与下一个请求间隔　00:47:36 ］</span></div>
+<div class="ln"><span class="dim">2021-08-14 20:57</span>  112.234.**.**  POST /pan/delete                   <span class="red">403  Forbidden</span>　<span class="dim">非分享创建者</span></div>
+<div class="ln"><span class="dim">2021-08-14 20:58</span>  112.234.**.**  —                                  <span class="dim">session end</span></div>
+<br>
+<div class="ln">　　　　 归属地：山东省沭河县　·　联通</div>
+<div class="ln">　　　　 User-Agent：Windows NT 5.1 · MSIE 8.0　<span class="dim">（一台 XP 老机器）</span></div>
+<div class="ln">　　　　 此 IP 此前从未访问，此后再未访问。</div>
+
+    <div class="note">
+      访问者 B 没有猜。<br>
+      <span class="big">她一次就输对了 0101。</span><br><br>
+      因为那个日期是她给的。<br><br>
+      她从头看到尾，看了三个半小时。看完自己写的那十七封信之后，
+      她在最后一页上坐了<b>四十七分钟</b>。<br><br>
+      然后她试着把这些东西删掉。<br>
+      她删不掉——这个分享不是她建的。<br><br>
+      <b>所以你现在还能看见。</b>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h2>／／ 访问者 C</h2>
+<div class="ln"><span class="dim">今天</span>　　　　　　　　　　  <span class="hot">你</span></div>
+<div class="ln">　　　　 第一个从头解到这里的人。</div>
+  </div>
+
+  <div style="text-align:center"><a class="go" href="ending.html">继 续</a></div>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('mail.sent','mail-drafts.html');
+CY.note('visitor-b','她妈来过，读完了全部，然后想删掉',
+  '2021年8月14日，一个山东沭河的IP用一台XP老机器进来，第一次尝试就输对了0101——因为那个日期是她给的。她逐封读完十七封自己写的信，在最后一页停了四十七分钟，然后尝试删除，403 失败。');
+CY.note('visitor-a','唯一在找她的人，被真生日挡在门外',
+  '2019到2024年，一个东莞的IP来了41次，每次都卡在私密日志的密码上，试了37次0903。她以为「我妈给我的那个生日」是9月3日。');
+</script>
+</body></html>

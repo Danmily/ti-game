@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陈屿 — 网盘</title>
+<link rel="stylesheet" href="assets/core.css">
+<link rel="stylesheet" href="assets/skins.css">
+<style>
+  .lockedrow { opacity:.5; cursor:not-allowed; }
+  .lockedrow .fs { color:#c0492f; }
+  .note { background:#fff; border-radius:6px; padding:22px 26px; margin-bottom:18px;
+          font-size:13px; line-height:2.1; color:#6b7684; border-left:3px solid #cfdae6;}
+</style>
+</head>
+<body class="sk-pan">
+
+<div class="top"><div class="in"><div class="logo"></div><b>网盘</b>
+  <span style="margin-left:auto;font-size:12px;color:#9aa7b5">沭河一中05级 / 陈屿</span></div></div>
+
+<div class="filelist">
+
+  <div class="note fadein">
+    <b style="color:#4a5561">说明.txt</b><br>
+    我当年存空间是用软件整个爬下来的，所以里面有些东西可能她自己都不知道被存下来了。<br>
+    后面几个压缩包我打不开，密码不是她生日。既然你在找她，就一起给你吧。<br>
+    <span style="color:#9aa7b5">—— 2019.3.25</span>
+  </div>
+
+  <div id="rows"></div>
+
+  <p style="margin-top:26px;font-size:12px;color:#9aa7b5;line-height:2">
+    打不开的文件不是坏了。它们在等你先在别的地方找到东西。
+  </p>
+  <p style="margin-top:10px;font-size:12.5px">
+    <a href="index.html" style="color:#8a97a6;text-decoration:none">← 回帖子</a>
+  </p>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('pan', 'pan.html');
+
+var FILES = [
+  { icon:'d', name:'QQ空间备份_2006-2009', sub:'日志 41 篇 · 留言 306 条 · 相册 3 个',
+    size:'86.4 MB', href:'qzone.html', need:null },
+
+  { icon:'z', name:'陈屿_证件扫描.zip', sub:'加密 · 7 个文件',
+    size:'12.1 MB', href:'zip.html', need:'blog.private',
+    lockmsg:'需要密码' },
+
+  { icon:'d', name:'手机备份_20190315', sub:'短信 / 通话 / 录音 / 相册',
+    size:'104 MB', href:'phone.html', need:'doc.compare',
+    lockmsg:'备份工具加密' },
+
+  { icon:'l', name:'邮箱.url', sub:'126 邮箱 · 已保存密码',
+    size:'1 KB', href:'mail.html', need:'phone.bank',
+    lockmsg:'登录已失效' },
+
+  { icon:'', name:'access.log', sub:'服务器访问日志',
+    size:'308 KB', href:'log.html', need:'mail.sent',
+    lockmsg:'权限不足' }
+];
+
+var box = document.getElementById('rows');
+FILES.forEach(function (f, i) {
+  var ok = !f.need || CY.has(f.need);
+  var el = document.createElement(ok ? 'a' : 'div');
+  el.className = 'frow fadein' + (ok ? '' : ' lockedrow locked');
+  el.style.animationDelay = (i * 60) + 'ms';
+  if (ok) el.href = f.href;
+  el.innerHTML =
+    '<div class="fi ' + f.icon + '"></div>' +
+    '<div class="fn">' + f.name + '<small>' + f.sub + '</small></div>' +
+    '<div class="fs">' + (ok ? f.size : f.lockmsg) + '</div>';
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>

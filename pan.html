@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文件分享 · 需要提取码</title>
+<link rel="stylesheet" href="assets/core.css">
+<link rel="stylesheet" href="assets/skins.css">
+</head>
+<body class="sk-pan">
+
+<div class="top"><div class="in"><div class="logo"></div><b>网盘</b>
+  <span style="margin-left:auto;font-size:12px;color:#9aa7b5">分享文件</span></div></div>
+
+<div class="stage">
+  <div class="panel fadein">
+    <h1>沭河一中05级 分享的文件</h1>
+    <div class="from">
+      1 个文件夹 · 共 214 MB<br>
+      分享于 2019-03-25 · 永久有效<br>
+      <span style="color:#c0492f">此分享已 1810 天无人访问</span>
+    </div>
+
+    <div id="lock"></div>
+
+    <div style="margin-top:34px;padding-top:20px;border-top:1px solid #eef2f6;
+                font-size:12.5px;color:#9aa7b5;line-height:2">
+      请输入 4 位提取码。
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:26px;font-size:12.5px">
+    <a href="index.html" style="color:#8a97a6;text-decoration:none">← 回帖子</a>
+  </p>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.lock({
+  mount: '#lock',
+  answer: '0903',
+  len: 4,
+  placeholder: '提取码',
+  label: '提取',
+  msgPass: '正在打开…',
+  msgWrong: function (n) {
+    if (n === 1) return '提取码错误。';
+    if (n === 2) return '提取码错误。剩余尝试次数：不限。';
+    return '提取码错误。';
+  },
+  hint: [
+    { after: 2, text: '2 楼说，提取码是她的生日。' },
+    { after: 4, text: '这个帖子只有一个人在顶。他挑过一个日子。' },
+    { after: 6, text: '2019 年 9 月 3 日，6 楼，「生日快乐」。' }
+  ],
+  onPass: function () {
+    CY.unlock('pan');
+    CY.note('who-is-j0903', '一个陌生人记得她的生日',
+      '连她自己家里人都在劝人别找了，只有 ID 为 j0903 的陌生人，在她生日那天准点顶帖。这个人是谁？');
+    location.href = 'pan-files.html';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手机备份_20190315 — 需要密码</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .pbox { max-width:460px;margin:80px auto 0;background:#262a31;border-radius:6px;
+          padding:36px 36px 32px;box-shadow:0 10px 44px rgba(0,0,0,.42); }
+  .pbox h1 { margin:0 0 6px;font-size:16px;font-weight:600;color:#eceff3; }
+  .pbox .m { font-size:12.5px;color:#7d8590;line-height:2;margin-bottom:24px;font-family:var(--mono); }
+  .pbox .tip { background:#2f343c;border-left:3px solid #4a5563;padding:13px 16px;
+               font-size:13px;color:#aeb7c1;line-height:2;margin-bottom:24px; }
+  .sk-phone .gate input { background:#1b1e23;color:#dfe4ea;border-color:#3a4048; }
+  .sk-phone .gate button { background:#39414c;color:#dfe4ea;border-color:#4a525d; }
+  .sk-phone .gate__msg.err { color:#e08a7c; }
+  .sk-phone .gate__msg.ok { color:#8fd3a4; }
+  .sk-phone .gate__msg.hint { color:#8b94a0; }
+</style>
+</head>
+<body class="sk-phone">
+<div class="head"><div class="in"><b>手机数据备份工具 v3.2</b>
+  <span class="dev">Coolpad 8720L · 备份于 2019-03-15 21:44</span></div></div>
+
+<div class="wrap">
+  <div class="pbox fadein">
+    <h1>手机备份_20190315</h1>
+    <div class="m">短信 3,412 条 · 通话 1,208 条 · 录音 14 段 · 照片 261 张<br>已加密</div>
+
+    <div class="tip">
+      本工具使用<b style="color:#dfe4ea">机主身份证出生日期</b>作为默认密码。<br>
+      六位数字：YYMMDD。
+    </div>
+
+    <div id="lock"></div>
+
+    <div style="margin-top:24px;font-size:11.5px;color:#6e7883;line-height:2">
+      身份证上的日期，未必是人出生的那天。
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px;font-size:12.5px">
+    <a href="pan-files.html" style="color:#7d8590;text-decoration:none">← 回网盘</a>
+  </p>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('doc.compare','pan-files.html');
+CY.lock({
+  mount:'#lock', len:6, placeholder:'YYMMDD', label:'解密', msgPass:'正在载入备份…',
+  check:function(v){ return v==='900101'; },
+  msgWrong:function(n,v){
+    if (v==='890903') return '解密失败。—— 身份证号与此不符。';
+    return '解密失败。';
+  },
+  hint:[
+    {after:1,text:'身份证跟着户口本走，不跟着人走。'},
+    {after:3,text:'户口本上：1990 年 1 月 1 日。'},
+    {after:5,text:'900101'}
+  ],
+  onPass:function(){ CY.unlock('phone'); location.href='phone-sms.html'; }
+});
+</script>
+</body></html>

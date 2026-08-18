@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>私密日志 · 需要密码</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .lockbox { max-width:440px;margin:60px auto 0;text-align:center; }
+  .lockbox .q { font-size:15px;color:#d8c8ec;line-height:2.2;margin-bottom:8px;letter-spacing:1px;}
+  .lockbox .sm { font-size:12px;color:#8e7ba8;line-height:2;margin-bottom:30px;}
+  .lockbox .gate { text-align:left; }
+  #curtain { position:fixed;inset:0;background:#0a0810;z-index:9800;display:none;
+             align-items:center;justify-content:center;padding:40px;}
+  #curtain.on { display:flex; animation: fadein .8s both; }
+  #curtain .l { max-width:520px;font-family:var(--song);color:#cbb9e0;font-size:17px;
+                line-height:2.6;letter-spacing:1px;text-align:center;}
+  #curtain a { display:inline-block;margin-top:36px;font-size:13px;color:#a893c4;
+               text-decoration:none;border-bottom:1px solid rgba(168,147,196,.4);padding-bottom:3px;}
+</style>
+</head>
+<body class="sk-qzone">
+<div class="zwrap">
+  <div class="banner fadein">
+    <h1>陈 屿 的 空 间</h1>
+    <div class="sig">个性签名：距离高考还有 0 天</div>
+  </div>
+  <nav>
+    <a href="qzone.html">主页</a><a href="qzone-blog.html" class="on">日志</a>
+    <a href="qzone-msg.html">留言板</a><a href="qzone-album.html">相册</a>
+  </nav>
+  <div class="board">
+    <div class="lockbox">
+      <div class="q">〔 私密日志 · 仅自己可见 〕</div>
+      <div class="sm">
+        密码提示（由本人设置）：<br>
+        <span style="color:#d9c2f0;font-size:14px">「我的生日」</span><br><br>
+        四位数字，月日。
+      </div>
+      <div id="lock"></div>
+    </div>
+    <a class="back" href="qzone-blog.html">← 日志列表</a>
+  </div>
+</div>
+
+<div id="curtain"><div class="l">
+  <span id="ctext"></span>
+  <br><a href="blog-private.html" id="cgo" style="opacity:0">进去 →</a>
+</div></div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('pan','pan.html');
+
+CY.lock({
+  mount: '#lock',
+  len: 4,
+  placeholder: '月日 四位',
+  label: '打开',
+  msgPass: '正在解密…',
+  check: function (v) { return v === '0101'; },
+  msgWrong: function (n, v) {
+    if (v === '0903' || v === '903') {
+      CY.note('birthday-rejected', '她自己的生日打不开她自己的日记',
+        '私密日志的密码提示是「我的生日」。用她真实的生日 0903 打不开。能打开的，是户口本上那个被派出所填进去的 1 月 1 日。');
+      return '密码错误。—— 与登记信息不符。';
+    }
+    if (n >= 3) return '密码错误。';
+    return '密码错误。';
+  },
+  hint: [
+    { after: 1, text: '她说的「我的生日」，未必是她过的那个生日。' },
+    { after: 3, text: '相册「零零碎碎」里，第一张扫描件。' },
+    { after: 5, text: '户口本上写的是：1990 年 1 月 1 日。' }
+  ],
+  onPass: function () {
+    CY.unlock('blog.private');
+    var c = document.getElementById('curtain');
+    c.classList.add('on');
+    CY.type('#ctext',
+      '她给自己的日记上锁，用的是户口本上的生日。\n\n' +
+      '那个日期不是她妈记得的那天，\n' +
+      '是派出所的人，在填不出来的时候，随手写下的一月一号。\n\n' +
+      '连她自己都用别人给的那个她。',
+      52,
+      function () {
+        var a = document.getElementById('cgo');
+        a.style.transition = 'opacity 1.4s'; a.style.opacity = '1';
+      });
+  }
+});
+</script>
+</body>
+</html>

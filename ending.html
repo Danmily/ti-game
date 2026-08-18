@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四把锁</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .sk-end { align-items:flex-start; }
+  .mid { max-width:660px; padding:20px 0 90px; }
+  .locks { margin:38px 0 46px; }
+  .lock { border-left:2px solid rgba(220,210,190,.22); padding:0 0 0 22px; margin-bottom:30px; }
+  .lock b { display:block; color:#e6dccb; font-size:15px; letter-spacing:2px; margin-bottom:9px; font-weight:400; }
+  .lock span { color:#9a9488; font-size:14px; line-height:2.3; }
+  .rule { height:1px; background:rgba(220,210,190,.16); margin:44px 0; }
+  .hand { color:#cfc6b4; }
+  .askline { font-size:18px; letter-spacing:4px; color:#f0e9db; margin:44px 0 0; }
+  .quiet { margin-top:44px; font-size:13.5px; color:#6f6a60; line-height:2.4;
+           border-top:1px dashed rgba(220,210,190,.16); padding-top:26px;
+           opacity:0; transition:opacity 2.4s; }
+  .quiet.on { opacity:1; }
+  .returned { background:rgba(200,150,40,.08); border-left:2px solid rgba(200,150,40,.5);
+              padding:20px 24px; margin:0 0 40px; font-size:14px; line-height:2.4; color:#c9bfa8; }
+</style>
+</head>
+<body class="sk-end">
+<div class="mid">
+
+  <div id="returned"></div>
+
+  <h1>四 把 锁</h1>
+
+  <p>她 2008 年 10 月 24 号夜里就知道了。<br>
+     从那天到 2019 年 3 月 17 号，一共三千七百九十五天。</p>
+  <p>她没有去告。不是因为她软弱。</p>
+
+  <div class="locks">
+    <div class="lock"><b>第一把 · 一张 1999 年的纸</b>
+      <span>要证明她被顶替，得先撤销那份收养登记，恢复她和父母的关系。
+      而那份登记同时是她弟弟户口的前提。<br>
+      她动这一张纸，弟弟就没有身份，父母要担刑责。<br>
+      <span class="hand">她要证明自己被偷走，得先证明自己不存在。</span></span></div>
+
+    <div class="lock"><b>第二把 · 三个字</b>
+      <span>唯一的核心物证，是那份《放弃入学资格申请书》上伪造的签名。<br>
+      伪造的人是她妈。<br>
+      <span class="hand">这个案子只要立起来，第一个被带走的人是王秀兰。</span></span></div>
+
+    <div class="lock"><b>第三把 · 一张十二月二十号的车票</b>
+      <span>唯一愿意签字作证的人是舅舅王建军。他 2018 年 11 月说要一个人担下来。<br>
+      她请好了假，买了 12 月 20 号的票。他走在 12 月 4 号。<br>
+      <span class="hand">他活着的时候，她欠他十一年的透析费；他一死，人证断了。这两件事是同一件事。</span></span></div>
+
+    <div class="lock"><b>第四把 · 一句不需要证据的话</b>
+      <span>「你要是想让我死 你就说。」<br>
+      前面三把锁都还能想办法。这一把不用证据，不用法律，不用任何人帮忙。<br>
+      <span class="hand">它只要被说出来，就已经锁上了。</span></span></div>
+
+    <div class="lock" style="border-color:rgba(200,120,90,.4)"><b style="color:#e0b9a4">还有一把她自己算出来的</b>
+      <span>她的意外险受益人是母亲。<br>
+      <span class="hand">她要是不在了，这个家能拿到一笔钱。<br>
+      她活着在给这个家挣钱，她不在了也是。</span></span></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <p>她找过律师。律师问她：原件在你手里吗。</p>
+  <p>她找过记者。记者问她：你家里人愿意出面吗。</p>
+  <p>她去过教育局。教育局说：2007 年的档案，过了保管期限了。</p>
+
+  <p style="margin-top:36px">所以她做了一道题。</p>
+  <p>她把所有东西锁进十二年前一个同学随手存的网盘里，
+     设了三道只有真正读完她的人才解得开的锁。</p>
+  <p>她没有把这个交给任何一个机构。<br>
+     她交给了一个陌生人。</p>
+
+  <div class="askline">现在这些东西在你手里。</div>
+
+  <div class="choices">
+    <button type="button" id="bpub">公　开
+      <small>发到所有能发的地方。让所有人看见。</small></button>
+    <button type="button" id="bdel">删　除
+      <small>抹掉。就当没有人来过。——这是王秀兰想做而没做成的事。</small></button>
+  </div>
+
+  <div class="quiet" id="quiet">
+    还有第三个选择。<br>
+    它不在上面，因为它不需要点。<br><br>
+    <span style="color:#8d877b">你可以直接关掉这个页面。</span>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('mail.sent','log.html');
+
+var chose = false;
+
+if (CY.has('ending.left')) {
+  document.getElementById('returned').innerHTML =
+    '<div class="returned">' +
+    '你上次来过这一页。<br>' +
+    '你什么都没有点，把它关掉了。<br><br>' +
+    '<b style="color:#e0d3b4;font-weight:400">大部分人都是这样。她自己也知道会是这样。</b><br>' +
+    '这才是这个故事真正的结局——它不在两个按钮里面。' +
+    '</div>';
+  CY.note('ending-quiet','第三个结局：你关掉了页面',
+    '你上一次解到最后，什么都没有点就走了。这不是漏掉的选项，这是被设计好的那一个。');
+}
+
+setTimeout(function(){ document.getElementById('quiet').classList.add('on'); }, 3200);
+
+document.getElementById('bpub').addEventListener('click', function(){
+  chose = true; CY.unlock('ending.publish'); location.href='end-publish.html';
+});
+document.getElementById('bdel').addEventListener('click', function(){
+  chose = true; CY.unlock('ending.delete'); location.href='end-delete.html';
+});
+
+function leaving(){ if (!chose) CY.unlock('ending.left'); }
+window.addEventListener('beforeunload', leaving);
+window.addEventListener('pagehide', leaving);
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'hidden') leaving();
+});
+</script>
+</body></html>

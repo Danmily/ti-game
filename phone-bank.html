@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银行通知 — 手机备份</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .bk { max-width:700px;margin:0 auto; }
+  .sum { background:#262a31;border-radius:6px;padding:22px 26px;margin-bottom:18px;
+         font-size:13px;line-height:2.2;color:#a8b2bd; }
+  .sum b { color:#e8ecf1; }
+  .flow { background:#22262c;border-radius:6px;padding:6px 0;font-family:var(--mono);font-size:12.5px; }
+  .flow .r { display:flex;gap:14px;padding:10px 22px;border-bottom:1px solid #2b3037;color:#9aa3ad; }
+  .flow .r:last-child { border:0; }
+  .flow .r .dt { width:88px;flex:none;color:#6e7883; }
+  .flow .r .tx { flex:1;min-width:0; }
+  .flow .r .am { flex:none;color:#8fc0a0; }
+  .flow .r.mark { background:rgba(200,150,40,.08);color:#d8cba8; }
+  .flow .gap { text-align:center;padding:16px;color:#5f6872;font-size:12px; }
+  .calc { background:#262a31;border-radius:6px;padding:28px 30px 26px;margin-top:22px; }
+  .calc h3 { margin:0 0 6px;font-size:14px;font-weight:600;color:#eceff3; }
+  .calc p { font-size:12.5px;color:#7d8590;line-height:2;margin:0 0 20px; }
+  .sk-phone .gate input { background:#1b1e23;color:#dfe4ea;border-color:#3a4048; }
+  .sk-phone .gate button { background:#39414c;color:#dfe4ea;border-color:#4a525d; }
+  .sk-phone .gate__msg.err { color:#e08a7c; } .sk-phone .gate__msg.ok { color:#8fd3a4; }
+  .sk-phone .gate__msg.hint { color:#8b94a0; }
+  .after { margin-top:22px;padding:24px 26px;background:#2a2f37;border-left:3px solid #4a5563;
+           font-size:13.5px;line-height:2.4;color:#a8b2bd;display:none; }
+  .after.show { display:block; animation: fadein .9s both; }
+</style>
+</head>
+<body class="sk-phone">
+<div class="head"><div class="in"><b>手机数据备份工具 v3.2</b>
+  <span class="dev">106****95533 · 银行通知</span></div></div>
+
+<div class="wrap">
+  <div class="tabs">
+    <a href="phone-sms.html">短信</a><a href="phone-rec.html">录音</a>
+    <a href="phone-photo.html">照片</a><a href="phone-bank.html" class="on">银行通知</a>
+  </div>
+
+  <div class="bk">
+    <div class="sum">
+      同一个对方账户，同一个金额，每月一笔。<br>
+      首笔：<b>2008 年 11 月 3 日</b>　·　末笔：<b>2019 年 3 月 3 日</b><br>
+      单笔金额：<b>500.00</b>　·　共 <b id="cnt">125</b> 笔　·　中断 <b>0</b> 次
+    </div>
+
+    <div class="flow" id="flow"></div>
+
+    <div class="calc">
+      <h3>她一共收了多少</h3>
+      <p>
+        这个数字是最后一道门的密码。<br>
+        每月 500 元，从 2008 年 11 月到 2019 年 3 月，一个月都没断过。
+      </p>
+      <div id="lock"></div>
+    </div>
+
+    <div class="after" id="after">
+      六万二千五。<br><br>
+      2007 年，她的录取通知书卖了<b style="color:#e4dcc4">四万</b>。<br>
+      2008 到 2019 年，顶替她的那个人，一个月五百，还了<b style="color:#e4dcc4">六万二千五</b>。<br><br>
+      多出来的两万二千五，谁也没算过是什么。<br>
+      赎不回来的东西，只能按月付。
+    </div>
+
+    <p style="margin-top:22px;font-size:12.5px">
+      <a href="pan-files.html" style="color:#7d8590;text-decoration:none">← 回网盘</a></p>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('phone','phone.html');
+
+var rows = [
+  ['2008-11-03','转入 尾号2841 无附言','+500.00'],
+  ['2008-12-03','转入 尾号2841 无附言','+500.00'],
+  ['2009-01-03','转入 尾号2841 无附言','+500.00'],
+  null,
+  ['2012-04-03','转入 尾号2841 附言：J','+500.00','mark'],
+  null,
+  ['2018-12-03','转入 尾号2841 无附言','+500.00'],
+  ['2019-01-03','转入 尾号2841 无附言','+500.00'],
+  ['2019-02-03','转入 尾号2841 无附言','+500.00'],
+  ['2019-03-03','转入 尾号2841 无附言','+500.00']
+];
+var f = document.getElementById('flow');
+rows.forEach(function(r){
+  if (!r) { var g=document.createElement('div'); g.className='gap';
+            g.textContent='⋯ 中间 115 笔，金额、附言、日期完全一致 ⋯'; f.appendChild(g); return; }
+  var d = document.createElement('div');
+  d.className = 'r' + (r[3] ? ' '+r[3] : '');
+  d.innerHTML = '<span class="dt">'+r[0]+'</span><span class="tx">'+r[1]+'</span><span class="am">'+r[2]+'</span>';
+  f.appendChild(d);
+});
+
+CY.note('bank-500','每月五百，一百二十五个月，一次没断',
+  '2008年11月到2019年3月，同一个账户每月转入500元，共125笔。其中2012年4月那一笔的附言只有一个字母：J。');
+
+CY.lock({
+  mount:'#lock', placeholder:'总金额（只填数字）', label:'确认', msgPass:'核对无误。',
+  check:function(v){ return parseFloat(v.replace(/[^0-9.]/g,'')) === 62500; },
+  msgWrong:'数字对不上。',
+  hint:[
+    {after:2,text:'500 × 125。'},
+    {after:4,text:'62500'}
+  ],
+  onPass:function(){
+    CY.unlock('phone.bank');
+    document.getElementById('after').classList.add('show');
+    CY.note('j-paid-more','她还回来的钱，比卖掉这条命的价钱还多',
+      '录取名额卖了四万。顶替者用十一年还了六万二千五。多出来的两万二千五，没有名目。');
+    setTimeout(function(){ document.getElementById('after').scrollIntoView({behavior:'smooth',block:'center'}); }, 400);
+  }
+});
+</script>
+</body></html>

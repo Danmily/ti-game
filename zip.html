@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陈屿_证件扫描.zip — 需要密码</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/skins.css">
+<style>
+  .zbox { max-width:470px;margin:70px auto 0;background:#fff;border-radius:6px;
+          padding:36px 36px 32px;box-shadow:0 2px 16px rgba(30,50,80,.07); }
+  .zbox h1 { margin:0 0 4px;font-size:16px;font-weight:600; }
+  .zbox .m { font-size:12.5px;color:#8a97a6;line-height:2;margin-bottom:24px; }
+  .zbox .tip { background:#f7fafd;border-left:3px solid #b9d0e4;padding:13px 16px;
+               font-size:13px;color:#4d5a68;line-height:2;margin-bottom:24px; }
+</style>
+</head>
+<body class="sk-pan">
+<div class="top"><div class="in"><div class="logo"></div><b>网盘</b>
+  <span style="margin-left:auto;font-size:12px;color:#9aa7b5">陈屿_证件扫描.zip</span></div></div>
+
+<div class="stage" style="padding-top:20px">
+  <div class="zbox fadein">
+    <h1>陈屿_证件扫描.zip</h1>
+    <div class="m">AES-256 加密 · 7 个文件 · 12.1 MB<br>创建时间 2019-03-14 22:08</div>
+
+    <div class="tip">
+      压缩包注释：<br>
+      <b style="color:#2c3440">「电话线被拔掉的那天。八位数字。」</b>
+    </div>
+
+    <div id="lock"></div>
+
+    <div style="margin-top:26px;font-size:11.5px;color:#a8b4c0;line-height:2">
+      这个压缩包是她失踪前三天建的。
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px;font-size:12.5px">
+    <a href="pan-files.html" style="color:#8a97a6;text-decoration:none">← 回网盘</a>
+  </p>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+CY.gate('blog.private','pan-files.html');
+CY.lock({
+  mount:'#lock', answer:'20070624', len:8,
+  placeholder:'YYYYMMDD', label:'解压', msgPass:'正在解压…',
+  msgWrong:'密码错误，无法解压。',
+  hint:[
+    {after:2,text:'她有一篇日志，标题就是那一天。'},
+    {after:4,text:'《六月二十四号》——2007 年山东高考查分的日子。'},
+    {after:6,text:'20070624'}
+  ],
+  onPass:function(){ CY.unlock('zip'); location.href='doc-index.html'; }
+});
+</script>
+</body>
+</html>
