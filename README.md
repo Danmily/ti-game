@@ -62,6 +62,20 @@ python3 -m http.server 8899 --directory .
 - **删除** — 你替王秀兰按下了她 2021 年按不动的那个删除键。回到帖子，浏览量 12 → 13。
 - **关掉页面** — 不在按钮里。下次再来，这一页会记得你走过。**这才是真正的结局。**
 
+## 部署
+
+纯静态，零依赖，零构建。GitHub Pages 开箱即用：
+
+1. 在 GitHub 新建空仓库 `ti-game`（不要勾 README / .gitignore）
+2. 推上去：
+   ```bash
+   git remote add origin git@github.com:Danmily/ti-game.git
+   git push -u origin main
+   ```
+3. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目录 `/ (root)`
+
+页面全部用相对路径，子路径部署不会断链；`.nojekyll` 已就位。
+
 ## 文件结构
 
 ```
