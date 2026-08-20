@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>照片 — 手机备份</title>
-<link rel="stylesheet" href="assets/core.css?v=1"><link rel="stylesheet" href="assets/skins.css?v=1">
+<link rel="stylesheet" href="assets/core.css?v=2"><link rel="stylesheet" href="assets/skins.css?v=2">
 <style>
   .ph { max-width:700px;margin:0 auto; }
   .ph .cap { font-size:12.5px;color:#7d8590;line-height:2;margin-bottom:16px;font-family:var(--mono); }
@@ -34,6 +34,15 @@
   .thumbs { display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:26px; }
   .thumbs div { aspect-ratio:4/3;background:#2b3038;border:1px solid #363c45;
                 display:flex;align-items:center;justify-content:center;color:#565e68;font-size:11px; }
+
+  /* 手机：镜头小一圈，且触摸时抬到手指上方，不然手指正好盖住要看的东西 */
+  @media (max-width: 560px) {
+    .lens { width:132px; height:132px; }
+    .ph .cap { font-size:11px; }
+    .hintbar { font-size:11.5px; }
+    .after { padding:18px 18px; font-size:12.5px; line-height:2.1; }
+    .back { font-size:15px; padding:14px 16px; }
+  }
 </style>
 </head>
 <body class="sk-phone">
@@ -167,7 +176,12 @@ var stage = document.getElementById('stage'),
     lens  = document.getElementById('lens'),
     zoom  = document.getElementById('zoom'),
     found = document.getElementById('found');
-var Z = 3.2, R = 95, discovered = false;
+var discovered = false;
+var MOBILE = matchMedia('(max-width: 560px)').matches;
+var Z = MOBILE ? 3.6 : 3.2;
+var R = MOBILE ? 66 : 95;
+var LIFT = 0;              // 触摸时把镜头抬高，避开手指
+
 
 /* 镜子在 600x420 画布上的范围 */
 var MIRROR = {x1:62, y1:48, x2:184, y2:138};
@@ -178,10 +192,12 @@ function move(cx, cy){
   if (x<0||y<0||x>r.width||y>r.height) { lens.classList.remove('on'); return; }
   lens.classList.add('on');
   lens.style.left = (x - R) + 'px';
-  lens.style.top  = (y - R) + 'px';
+  lens.style.top  = (y - R - LIFT) + 'px';
   zoom.style.width  = (r.width  * Z) + 'px';
   zoom.style.height = (r.height * Z) + 'px';
   zoom.style.left = (-(x * Z) + R) + 'px';
+  // 注意：LIFT 只挪镜头本身的位置，不能再加到缩放层上，
+  // 否则镜头中心显示的就不是手指按住的那个点了。
   zoom.style.top  = (-(y * Z) + R) + 'px';
 
   // 换算到 600x420 坐标
@@ -196,13 +212,17 @@ function move(cx, cy){
 
 stage.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
 stage.addEventListener('mouseleave', function(){ lens.classList.remove('on'); found.classList.remove('on'); });
-stage.addEventListener('touchstart', function(e){
-  e.preventDefault(); document.getElementById('tapmore').style.display='inline';
+function touched(e){
+  e.preventDefault();
+  LIFT = R + 26;                                   // 镜头整个挪到手指上方
+  document.getElementById('tapmore').style.display = 'inline';
   move(e.touches[0].clientX, e.touches[0].clientY);
-}, {passive:false});
-stage.addEventListener('touchmove', function(e){
-  e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY);
-}, {passive:false});
+}
+stage.addEventListener('touchstart', touched, {passive:false});
+stage.addEventListener('touchmove',  touched, {passive:false});
+stage.addEventListener('touchend', function(){
+  setTimeout(function(){ lens.classList.remove('on'); }, 1600);
+});
 
 function reveal(){
   document.getElementById('after').classList.add('show');

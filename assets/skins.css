@@ -218,6 +218,43 @@
 .sk-end .choices button:hover { background:rgba(220,210,190,.07); border-color:rgba(220,210,190,.5); letter-spacing:5px;}
 .sk-end .choices small { display:block; margin-top:8px; font-size:11.5px; letter-spacing:0; color:#6f6a60; font-family:var(--hei);}
 
+/* ═══════ 手机适配 ═══════ */
+@media (max-width: 560px) {
+  /* 终端日志：保住空格对齐，改成块内横向滚动，不让它在页面上折成一团 */
+  .sk-term { font-size: 11px; padding: 22px 12px 100px; }
+  .sk-term h1 { font-size:12px; letter-spacing:2px; }
+  .sk-term .blk { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                  padding-bottom: 6px; }
+  .sk-term .ln { white-space: pre; word-break: normal; }
+  .sk-term .note { white-space: normal; min-width: 0; }
+  .sk-term .blk h2 { position: sticky; left: 0; }
+
+  /* 银行流水：日期列收窄，附言换行 */
+  .sk-phone .flow { font-size:11.5px; }
+  .sk-phone .flow .r { padding:10px 14px; gap:9px; flex-wrap:wrap; }
+  .sk-phone .flow .r .dt { width:74px; }
+  .sk-phone .flow .r .am { margin-left:auto; }
+
+  /* 短信气泡放宽，窄屏上不至于挤成一条线 */
+  .sk-phone .b { max-width: 86%; font-size:13.5px; }
+  .sk-phone .wrap, .sk-phone .head .in { padding-left:14px; padding-right:14px; }
+  .sk-phone .tabs a { padding:9px 15px; font-size:12.5px; }
+
+  /* 空间/贴吧/邮件的正文行距在小屏上收一点 */
+  .sk-qzone .banner { padding:20px 18px 18px; }
+  .sk-qzone .banner h1 { font-size:21px; letter-spacing:2px; }
+  .sk-qzone nav a { padding:8px 14px; font-size:12.5px; letter-spacing:1px; }
+  .sk-tieba .wrap { padding:12px 10px 80px; }
+  .sk-tieba .ttl { font-size:18px; padding:15px 16px 8px; }
+  .sk-tieba .floor { padding:16px; }
+  .sk-mail .reading { padding:22px 18px 36px; }
+  .sk-mail .lrow { flex-wrap:wrap; gap:6px 12px; }
+  .sk-mail .lrow .sj { flex-basis:100%; order:3; white-space:normal; }
+  .sk-end .mid { padding-left:2px; padding-right:2px; }
+  .sk-end h1 { font-size:17px; letter-spacing:4px; }
+  .sk-end .choices button { padding:16px 14px; font-size:14px; letter-spacing:2px; }
+}
+
 @media (max-width: 700px) {
   .sk-doc .sheet { padding: 40px 26px 54px; }
   .sk-doc .stamp { right: 22px; bottom: 40px; width:104px;height:104px;font-size:11px;}
